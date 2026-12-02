@@ -51,17 +51,46 @@ services:
       - "traefik.http.services.techput-api.loadbalancer.server.port=4000"
       - "com.centurylinklabs.watchtower.enable=true"
     env_file:
-      - ./server/.env
+      - path: ./server/.env
+        required: false
     environment:
       NODE_ENV: ${NODE_ENV:-development}
+      APP_NAME: ${APP_NAME:-techput-server}
+      APP_SCHEMA: ${APP_SCHEMA:-http}
       APP_HOST: 0.0.0.0
       APP_PORT: 4000
+      APP_ROUTE_PREFIX: ${APP_ROUTE_PREFIX:-/api}
+      APP_BANNER: ${APP_BANNER:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_OUTPUT: ${LOG_OUTPUT:-dev}
       TYPEORM_CONNECTION: postgres
       TYPEORM_HOST: postgres
       TYPEORM_PORT: 5432
       TYPEORM_USERNAME: ${DB_USER:-techput}
       TYPEORM_PASSWORD: ${DB_PASSWORD:-techput}
       TYPEORM_DATABASE: ${DB_NAME:-techput}
+      TYPEORM_SYNCHRONIZE: ${TYPEORM_SYNCHRONIZE:-false}
+      TYPEORM_LOGGING: ${TYPEORM_LOGGING:-error}
+      TYPEORM_MIGRATIONS: ${TYPEORM_MIGRATIONS:-src/database/migrations/**/*.ts}
+      TYPEORM_MIGRATIONS_DIR: ${TYPEORM_MIGRATIONS_DIR:-src/database/migrations}
+      TYPEORM_ENTITIES: ${TYPEORM_ENTITIES:-src/api/models/**/*.ts}
+      TYPEORM_ENTITIES_DIR: ${TYPEORM_ENTITIES_DIR:-src/api/models}
+      CONTROLLERS: ${CONTROLLERS:-src/api/controllers/**/*Controller.ts}
+      MIDDLEWARES: ${MIDDLEWARES:-src/api/middlewares/**/*Middleware.ts}
+      INTERCEPTORS: ${INTERCEPTORS:-src/api/interceptors/**/*Interceptor.ts}
+      SUBSCRIBERS: ${SUBSCRIBERS:-src/api/subscribers/**/*Subscriber.ts}
+      RESOLVERS: ${RESOLVERS:-src/api/resolvers/**/*Resolver.ts}
+      GRAPHQL_ENABLED: ${GRAPHQL_ENABLED:-false}
+      GRAPHQL_ROUTE: ${GRAPHQL_ROUTE:-/graphql}
+      GRAPHQL_EDITOR: ${GRAPHQL_EDITOR:-false}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
+      SWAGGER_ROUTE: ${SWAGGER_ROUTE:-/swagger}
+      SWAGGER_USERNAME: ${SWAGGER_USERNAME:-admin}
+      SWAGGER_PASSWORD: ${SWAGGER_PASSWORD:-1234}
+      MONITOR_ENABLED: ${MONITOR_ENABLED:-false}
+      MONITOR_ROUTE: ${MONITOR_ROUTE:-/monitor}
+      MONITOR_USERNAME: ${MONITOR_USERNAME:-admin}
+      MONITOR_PASSWORD: ${MONITOR_PASSWORD:-1234}
     volumes:
       - ./server:/app
       - server_node_modules:/app/node_modules
@@ -110,7 +139,8 @@ services:
       - "traefik.http.services.techput-frontend.loadbalancer.server.port=3000"
       - "com.centurylinklabs.watchtower.enable=true"
     env_file:
-      - ./frontend/.env.local
+      - path: ./frontend/.env.local
+        required: false
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       PORT: 3000
