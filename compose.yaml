@@ -1,0 +1,152 @@
+networks:
+  edge:
+    external: true
+  techput-network:
+    driver: bridge
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: techput-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-techput}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-techput}
+      POSTGRES_DB: ${DB_NAME:-techput}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - techput-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+      target: ${BUILD_TARGET:-dev}
+    container_name: techput-server
+    restart: unless-stopped
+    ports:
+      - "${SERVER_PORT:-4000}:4000"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.techput-api.rule=Host(`techput.dazzcode.com`) && (PathPrefix(`/api`) || PathPrefix(`/uploads`))"
+      - "traefik.http.routers.techput-api.entrypoints=websecure"
+      - "traefik.http.routers.techput-api.tls.certresolver=myresolver"
+      - "traefik.http.services.techput-api.loadbalancer.server.port=4000"
+      - "com.centurylinklabs.watchtower.enable=true"
+    env_file:
+      - ./server/.env
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      APP_HOST: 0.0.0.0
+      APP_PORT: 4000
+      TYPEORM_CONNECTION: postgres
+      TYPEORM_HOST: postgres
+      TYPEORM_PORT: 5432
+      TYPEORM_USERNAME: ${DB_USER:-techput}
+      TYPEORM_PASSWORD: ${DB_PASSWORD:-techput}
+      TYPEORM_DATABASE: ${DB_NAME:-techput}
+    volumes:
+      - ./server:/app
+      - server_node_modules:/app/node_modules
+      - ./server/uploads:/app/uploads
+    networks:
+      - edge
+      - techput-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:4000/api || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: ${BUILD_TARGET:-dev}
+      args:
+        NEXT_PUBLIC_SERVER_ORIGIN: ${NEXT_PUBLIC_SERVER_ORIGIN:-http://localhost:4000}
+        NEXT_PUBLIC_SERVER_API_URL: ${NEXT_PUBLIC_SERVER_API_URL:-http://localhost:4000/api}
+        SERVER_ORIGIN: http://server:4000
+        SERVER_API_URL: http://server:4000/api
+    container_name: techput-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.techput-frontend.rule=Host(`techput.dazzcode.com`)"
+      - "traefik.http.routers.techput-frontend.entrypoints=websecure"
+      - "traefik.http.routers.techput-frontend.tls.certresolver=myresolver"
+      - "traefik.http.services.techput-frontend.loadbalancer.server.port=3000"
+      - "com.centurylinklabs.watchtower.enable=true"
+    env_file:
+      - ./frontend/.env.local
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3000
+      SERVER_ORIGIN: http://server:4000
+      SERVER_API_URL: http://server:4000/api
+      NEXT_PUBLIC_SERVER_ORIGIN: ${NEXT_PUBLIC_SERVER_ORIGIN:-http://localhost:4000}
+      NEXT_PUBLIC_SERVER_API_URL: ${NEXT_PUBLIC_SERVER_API_URL:-http://localhost:4000/api}
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+      - frontend_next:/app/.next
+    networks:
+      - edge
+      - techput-network
+    depends_on:
+      server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+volumes:
+  postgres_data:
+  server_node_modules:
+  frontend_node_modules:
+  frontend_next:

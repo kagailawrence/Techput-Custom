@@ -1,0 +1,86 @@
+[
+  {
+    "id": 7686,
+    "title": "Computer Accessories",
+    "slug": "computer-accessories",
+    "count": 108,
+    "img": "/uploads/2021/09/product-13.jpg"
+  },
+  {
+    "id": 7691,
+    "title": "CCTV & Surveillance",
+    "slug": "cctv-surveillance",
+    "count": 0,
+    "img": "/images/categories/cctv-surveillance.jpg"
+  },
+  {
+    "id": 7702,
+    "title": "Gaming",
+    "slug": "gaming",
+    "count": 5,
+    "img": "/uploads/2021/09/playstation1.jpg"
+  },
+  {
+    "id": 7713,
+    "title": "Personal Computers",
+    "slug": "personal-computers",
+    "count": 19,
+    "img": "/uploads/2021/09/vizio1.jpeg"
+  },
+  {
+    "id": 7719,
+    "title": "Storage",
+    "slug": "storage",
+    "count": 35,
+    "img": "/uploads/2026/01/LNS100_1.png"
+  },
+  {
+    "id": 7721,
+    "title": "Networking",
+    "slug": "networking",
+    "count": 53,
+    "img": "/uploads/2026/01/TL-WN725N_600x600.jpg"
+  },
+  {
+    "id": 7724,
+    "title": "Printers & Scanners",
+    "slug": "printers-scanners",
+    "count": 16,
+    "img": "/uploads/2026/01/C13S015262_-1.jpg"
+  },
+  {
+    "id": 7725,
+    "title": "Software",
+    "slug": "software",
+    "count": 16,
+    "img": "/uploads/2026/01/82R700DTUE.png"
+  },
+  {
+    "id": 7733,
+    "title": "Phones & Tablets",
+    "slug": "phones-tablets",
+    "count": 0,
+    "img": "/images/categories/phones-tablets.jpg"
+  },
+  {
+    "id": 7739,
+    "title": "Projectors",
+    "slug": "projectors",
+    "count": 0,
+    "img": "/images/categories/projectors.jpg"
+  },
+  {
+    "id": 7740,
+    "title": "Special Offers",
+    "slug": "special-offers",
+    "count": 13,
+    "img": "/uploads/2021/09/wacom1.jpeg"
+  },
+  {
+    "id": 7911,
+    "title": "Hot deals",
+    "slug": "hot-deals",
+    "count": 1,
+    "img": "/uploads/2021/09/dual1.jpg"
+  }
+]

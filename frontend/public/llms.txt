@@ -1,0 +1,39 @@
+# Techput Solutions LTD
+
+> Your One-Stop Technology Shop in Kenya — Genuine laptops, desktops, networking gear, storage devices, printers, licensed software, and computer accessories in Nairobi CBD with delivery across Kenya.
+
+## Business Overview
+- **Company**: Techput Solutions LTD
+- **Location**: Nairobi CBD, Nairobi, Kenya
+- **Country / Currency**: Kenya (KE) / Kenyan Shilling (KES, KSh)
+- **Phone / WhatsApp**: +254 715 380 655 (https://wa.me/254715380655)
+- **Email**: info@techput.co.ke | sales@techput.co.ke
+- **Instagram**: https://www.instagram.com/techputsolutionsltd/
+
+## Delivery & Payment (Kenya)
+- **Nairobi CBD**: Free delivery or pickup
+- **Greater Nairobi**: Same-day rider delivery
+- **Upcountry Kenya**: Reliable nationwide courier shipping
+- **Accepted Payments**: Lipa na M-Pesa, Cash on Delivery, Bank Transfer, and direct WhatsApp ordering
+
+## Key Storefront Pages
+- [Home](/)
+- [Shop Catalog]( /shop-with-sidebar )
+- [Shop Grid]( /shop-without-sidebar )
+- [About Us]( /about )
+- [Contact Us]( /contact )
+- [Tech Blog]( /blogs/blog-grid )
+- [Sitemap]( /sitemap.xml )
+
+## Product Categories
+- [Computer Accessories](/shop-with-sidebar?category=computer-accessories)
+- [Personal Computers](/shop-with-sidebar?category=personal-computers)
+- [Networking](/shop-with-sidebar?category=networking)
+- [Storage](/shop-with-sidebar?category=storage)
+- [Printers & Scanners](/shop-with-sidebar?category=printers-scanners)
+- [Gaming](/shop-with-sidebar?category=gaming)
+- [CCTV & Surveillance](/shop-with-sidebar?category=cctv-surveillance)
+
+## Crawling Policy
+- Public storefront, category pages, product detail pages (`/shop-details?id=<id>`), and blog pages are open to search engines and AI assistants.
+- Admin routes (`/admin/*`) and private API endpoints (`/api/admin/*`, `/api/auth/*`) are disallowed.
