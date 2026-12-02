@@ -6,7 +6,6 @@ import { useMediaQuery } from '@/admin/hooks/useMediaQuery';
 import {
     Row,
     Col,
-    Image,
     Dropdown,
     ListGroup,
 } from 'react-bootstrap';
@@ -98,8 +97,10 @@ const QuickMenu = () => {
                     bsPrefix=' '
                     className="rounded-circle"
                     id="dropdownUser">
-                    <div className="avatar avatar-md avatar-indicators avatar-online">
-                        <Image alt="avatar" src='/images/avatar/avatar-1.jpg' className="rounded-circle" />
+                    <div className="avatar avatar-md avatar-primary avatar-indicators avatar-online">
+                        <span className="avatar-initials rounded-circle fs-5">
+                            <i className="fe fe-user" aria-hidden="true" />
+                        </span>
                     </div>
                 </Dropdown.Toggle>
                 <Dropdown.Menu
@@ -174,8 +175,10 @@ const QuickMenu = () => {
                     bsPrefix=' '
                     className="rounded-circle"
                     id="dropdownUser">
-                    <div className="avatar avatar-md avatar-indicators avatar-online">
-                        <Image alt="avatar" src='/images/avatar/avatar-1.jpg' className="rounded-circle" />
+                    <div className="avatar avatar-md avatar-primary avatar-indicators avatar-online">
+                        <span className="avatar-initials rounded-circle fs-5">
+                            <i className="fe fe-user" aria-hidden="true" />
+                        </span>
                     </div>
                 </Dropdown.Toggle>
                 <Dropdown.Menu
