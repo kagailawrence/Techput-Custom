@@ -42,7 +42,7 @@ services:
     container_name: techput-server
     restart: unless-stopped
     ports:
-      - "${SERVER_PORT:-4000}:4000"
+      - "${SERVER_PORT:-4009}:4000"
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.techput-api.rule=Host(`techput.dazzcode.com`) && (PathPrefix(`/api`) || PathPrefix(`/uploads`))"
@@ -123,14 +123,14 @@ services:
       dockerfile: Dockerfile
       target: ${BUILD_TARGET:-dev}
       args:
-        NEXT_PUBLIC_SERVER_ORIGIN: ${NEXT_PUBLIC_SERVER_ORIGIN:-http://localhost:4000}
-        NEXT_PUBLIC_SERVER_API_URL: ${NEXT_PUBLIC_SERVER_API_URL:-http://localhost:4000/api}
+        NEXT_PUBLIC_SERVER_ORIGIN: ${NEXT_PUBLIC_SERVER_ORIGIN:-http://localhost:4009}
+        NEXT_PUBLIC_SERVER_API_URL: ${NEXT_PUBLIC_SERVER_API_URL:-http://localhost:4009/api}
         SERVER_ORIGIN: http://server:4000
         SERVER_API_URL: http://server:4000/api
     container_name: techput-frontend
     restart: unless-stopped
     ports:
-      - "${FRONTEND_PORT:-3000}:3000"
+      - "${FRONTEND_PORT:-3009}:3000"
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.techput-frontend.rule=Host(`techput.dazzcode.com`)"
@@ -146,8 +146,8 @@ services:
       PORT: 3000
       SERVER_ORIGIN: http://server:4000
       SERVER_API_URL: http://server:4000/api
-      NEXT_PUBLIC_SERVER_ORIGIN: ${NEXT_PUBLIC_SERVER_ORIGIN:-http://localhost:4000}
-      NEXT_PUBLIC_SERVER_API_URL: ${NEXT_PUBLIC_SERVER_API_URL:-http://localhost:4000/api}
+      NEXT_PUBLIC_SERVER_ORIGIN: ${NEXT_PUBLIC_SERVER_ORIGIN:-http://localhost:4009}
+      NEXT_PUBLIC_SERVER_API_URL: ${NEXT_PUBLIC_SERVER_API_URL:-http://localhost:4009/api}
       WATCHPACK_POLLING: "true"
     volumes:
       - ./frontend:/app
