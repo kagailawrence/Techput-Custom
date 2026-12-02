@@ -6,7 +6,7 @@ RUN apk add --no-cache dumb-init
 
 FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci && npm cache clean --force
+RUN npm ci --legacy-peer-deps && npm cache clean --force
 
 FROM base AS dev
 ENV NODE_ENV=development
@@ -20,7 +20,7 @@ CMD ["npm", "start", "serve"]
 
 FROM deps AS builder
 COPY . .
-RUN npm run build && npm prune --omit=dev && npm cache clean --force
+RUN npm run build && npm prune --omit=dev --legacy-peer-deps && npm cache clean --force
 
 FROM base AS runner
 ENV NODE_ENV=production
